@@ -37,6 +37,8 @@ public class HookManager {
             plugin.getLogger().info("WorldGuard detected. Enabling region gap protection.");
         }
 
+        registerEconomyPlugin();
+
         FoliaScheduler.runTask(plugin, () -> {
             if (Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) {
                 new org.ayosynk.landClaimPlugin.hooks.papi.LandClaimExpansion(plugin).register();
@@ -64,6 +66,29 @@ public class HookManager {
                 plugin.getLogger().info("Pl3xMap detected. Enabling map integration.");
             }
         });
+    }
+
+    /** If EconomyPlugin is installed (and no other economy addon is registered), use it for all claim money. */
+    private void registerEconomyPlugin() {
+        if (!configManager.getPluginConfig().economyPlugin.enabled
+                || Bukkit.getPluginManager().getPlugin("EconomyPlugin") == null) {
+            return;
+        }
+        if (Bukkit.getServicesManager().load(org.ayosynk.landClaimPlugin.api.economy.EconomyBridge.class) != null) {
+            plugin.getLogger().info("Another economy addon is registered; not using EconomyPlugin.");
+            return;
+        }
+        var provider = Bukkit.getServicesManager().getRegistration(org.goros.economyPlugin.api.EconomyService.class);
+        if (provider == null) {
+            plugin.getLogger().warning("EconomyPlugin is installed but its EconomyService is not available.");
+            return;
+        }
+        var bridge = new org.ayosynk.landClaimPlugin.hooks.economy.EconomyPluginBridge(plugin, provider.getProvider());
+        Bukkit.getServicesManager().register(org.ayosynk.landClaimPlugin.api.economy.EconomyBridge.class, bridge,
+                plugin, org.bukkit.plugin.ServicePriority.Normal);
+        Bukkit.getPluginManager().registerEvents(
+                new org.ayosynk.landClaimPlugin.hooks.economy.ChunkCostListener(plugin, bridge), plugin);
+        plugin.getLogger().info("EconomyPlugin detected. Claim costs and /claim buy now use it.");
     }
 
     public boolean isWorldGuardEnabled() {

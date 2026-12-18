@@ -62,6 +62,9 @@ public class PluginConfig extends OkaeriConfig {
     @Comment("Asynchronous Modrinth version checker.")
     public UpdateCheckerConfig updateChecker = new UpdateCheckerConfig();
 
+    @Comment("Money from EconomyPlugin (our own economy). Only used when EconomyPlugin is installed.")
+    public EconomyPluginConfig economyPlugin = new EconomyPluginConfig();
+
     public static class GeneralConfig extends OkaeriConfig {
         @Comment("Internal schema version used to trigger one-time upgrade backups.")
         public String configVersion = "4.0.0";
@@ -372,5 +375,28 @@ public class PluginConfig extends OkaeriConfig {
             }
         }
         return errors;
+    }
+
+    public static class EconomyPluginConfig extends OkaeriConfig {
+        @Comment("Use EconomyPlugin for claim costs and /claim buy. Ignored if EconomyPlugin is not installed.")
+        public boolean enabled = true;
+
+        @Comment("Price to claim ONE chunk. 0 = free. Players with landclaim.admin or landclaim.bypass.cost never pay.")
+        public double chunkCost = 0;
+
+        @Comment("Let players buy extra claim chunks and slots with /claim buy.")
+        public boolean limitPurchases = true;
+
+        @Comment("Price of ONE extra claim chunk bought with /claim buy claim.")
+        public double claimBlockCost = 1000;
+
+        @Comment("Price of one extra custom-role slot (/claim buy role).")
+        public double roleSlotCost = 2500;
+
+        @Comment("Price of one extra member slot (/claim buy member).")
+        public double memberSlotCost = 2500;
+
+        @Comment("Price of one extra warp slot (/claim buy warp).")
+        public double warpSlotCost = 2500;
     }
 }

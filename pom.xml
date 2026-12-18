@@ -155,6 +155,15 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Our own EconomyPlugin API (provided by the server at runtime, not bundled). Build it first. -->
+        <dependency>
+            <groupId>org.goros</groupId>
+            <artifactId>EconomyPlugin</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/../BoneNetworkPlugin/build/libs/EconomyPlugin-1.0-SNAPSHOT.jar</systemPath>
+        </dependency>
+
         <!-- Okaeri Configs -->
         <dependency>
             <groupId>eu.okaeri</groupId>

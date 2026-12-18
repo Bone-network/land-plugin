@@ -60,6 +60,10 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    EconomyPlugin:
+      load: BEFORE
+      required: false
+      join-classpath: true
     LandClaimPlugin-Economy:
       load: AFTER
       required: false
