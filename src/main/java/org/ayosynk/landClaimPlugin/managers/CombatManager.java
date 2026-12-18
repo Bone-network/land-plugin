@@ -20,6 +20,18 @@ public class CombatManager {
     }
 
     private void initializeHooks() {
+        if (plugin.getServer().getPluginManager().getPlugin("CombatPlugin") != null) {
+            try {
+                var provider = plugin.getServer().getServicesManager()
+                        .getRegistration(org.goros.combatPlugin.api.CombatService.class);
+                if (provider != null) {
+                    activeHooks.add(new org.ayosynk.landClaimPlugin.hooks.combat.CombatPluginHook(provider.getProvider()));
+                    plugin.getLogger().info("Hooked into CombatPlugin for combat tagging!");
+                }
+            } catch (Throwable t) {
+                plugin.getLogger().warning("Failed to hook into CombatPlugin: " + t.getMessage());
+            }
+        }
         if (plugin.getServer().getPluginManager().getPlugin("DeluxeCombat") != null) {
             try {
                 activeHooks.add(new DeluxeCombatHook());

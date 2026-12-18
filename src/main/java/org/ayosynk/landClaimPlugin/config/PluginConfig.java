@@ -65,6 +65,9 @@ public class PluginConfig extends OkaeriConfig {
     @Comment("Money from EconomyPlugin (our own economy). Only used when EconomyPlugin is installed.")
     public EconomyPluginConfig economyPlugin = new EconomyPluginConfig();
 
+    @Comment("What happens around claims while a player is in combat (needs a combat plugin).")
+    public CombatBorderConfig combatBorder = new CombatBorderConfig();
+
     public static class GeneralConfig extends OkaeriConfig {
         @Comment("Internal schema version used to trigger one-time upgrade backups.")
         public String configVersion = "4.0.0";
@@ -398,5 +401,23 @@ public class PluginConfig extends OkaeriConfig {
 
         @Comment("Price of one extra warp slot (/claim buy warp).")
         public double warpSlotCost = 2500;
+    }
+
+    public static class CombatBorderConfig extends OkaeriConfig {
+        @Comment("Show a coloured wall along every claim edge near a player who is in combat.")
+        public boolean enabled = true;
+
+        @Comment("Stop players in combat from walking or teleporting INTO any claim (their own base included).")
+        public boolean blockEntry = true;
+
+        @Comment("Only claim edges within this many blocks of the player are drawn.")
+        public int range = 8;
+
+        @Comment("How many blocks below and above the player the wall reaches.")
+        public int wallBelow = 2;
+        public int wallAbove = 5;
+
+        @Comment("Block the wall is drawn with (any Minecraft block name). Players see it, it is not really there.")
+        public String material = "RED_STAINED_GLASS";
     }
 }

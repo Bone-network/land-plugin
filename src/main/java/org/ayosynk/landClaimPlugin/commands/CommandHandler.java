@@ -59,7 +59,7 @@ public class CommandHandler {
 
         registrar.register(pluginMeta, claimRoot.build(),
                 "Main LandClaimPlugin management command",
-                List.of("c", "landclaim"));
+                List.of("c", "land"));
 
         UnclaimCommand.registerTopLevel(registrar, pluginMeta);
     }

@@ -28,6 +28,7 @@ public class LandClaimPlugin extends JavaPlugin implements LandClaimAPI {
     private RedisManager redisManager;
     private ClaimManager claimManager;
     private CombatManager combatManager;
+    private org.ayosynk.landClaimPlugin.managers.CombatBorderManager combatBorderManager;
     private VisualizationManager visualizationManager;
     private WarpManager warpManager;
     private CommandHandler commandHandler;
@@ -99,6 +100,10 @@ public class LandClaimPlugin extends JavaPlugin implements LandClaimAPI {
             listenerManager = new ListenerManager(this, claimManager, configManager, visualizationManager);
             listenerManager.registerAll();
 
+            // Wall + entry block around claims for players in combat
+            combatBorderManager = new org.ayosynk.landClaimPlugin.managers.CombatBorderManager(this, claimManager);
+            combatBorderManager.start();
+
             // 9. Initialize third-party plugins (WorldGuard, Maps)
             hookManager = new HookManager(this, claimManager, configManager);
             hookManager.init();
@@ -128,6 +133,10 @@ public class LandClaimPlugin extends JavaPlugin implements LandClaimAPI {
     @Override
     public void onDisable() {
         try {
+            if (combatBorderManager != null) {
+                combatBorderManager.shutdown();
+            }
+
             // Clear transient Locator Bar modifiers/colors from online players
             if (locatorBarManager != null) {
                 locatorBarManager.shutdown();

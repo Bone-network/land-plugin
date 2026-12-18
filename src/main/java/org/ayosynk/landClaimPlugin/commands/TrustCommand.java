@@ -33,6 +33,14 @@ public class TrustCommand implements LandClaimCommand {
                                     return CommandHandler.runPlayer(ctx, "landclaim.trust",
                                             (plugin, player) -> handleInvite(plugin, player, targetName));
                                 })))
+                // /land trust <player> is a shortcut for /land trust invite <player>
+                .then(Commands.argument("player", StringArgumentType.word())
+                        .suggests(OfflinePlayerSuggestions.playersOnly())
+                        .executes(ctx -> {
+                            String targetName = StringArgumentType.getString(ctx, "player");
+                            return CommandHandler.runPlayer(ctx, "landclaim.trust",
+                                    (plugin, player) -> handleInvite(plugin, player, targetName));
+                        }))
                 .then(Commands.literal("accept")
                         .executes(ctx -> CommandHandler.runPlayer(ctx, "landclaim.trust", this::handleAccept)))
                 .then(Commands.literal("deny")

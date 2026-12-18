@@ -92,7 +92,10 @@ public class ClaimCommand implements LandClaimCommand {
                 .executes(ctx -> CommandHandler.runPlayer(ctx, "landclaim.auto",
                         (plugin, player) -> plugin.getCommandHandler().toggleAutoClaim(player))));
 
-        // /claim visible
+        // /claim visible  (also /land view)
+        claimRoot.then(Commands.literal("view")
+                .executes(ctx -> CommandHandler.runPlayer(ctx, "landclaim.visible", this::toggleVisibility)));
+
         claimRoot.then(Commands.literal("visible")
                 .executes(ctx -> CommandHandler.runPlayer(ctx, "landclaim.visible", this::toggleVisibility)));
 

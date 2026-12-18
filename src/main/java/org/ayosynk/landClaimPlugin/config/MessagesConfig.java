@@ -74,6 +74,7 @@ public class MessagesConfig extends OkaeriConfig {
         public String playerNotOnline = "<color:#E20000>That player is offline.";
         public String invalidCommand = "<color:#E20000>Invalid command syntax.";
         public String inCombat = "<color:#E20000>You cannot use LandClaim commands while in combat.";
+        public String combatEntryBlocked = "<color:#E20000>You can't enter claimed land while in combat.";
         public String reloaded = "<color:#00E262>Configuration and messages reloaded.";
     }
 
@@ -156,7 +157,7 @@ public class MessagesConfig extends OkaeriConfig {
         public String alreadyTrusted = "<color:#E20000>That player is already trusted.";
         public String notTrusted = "<color:#E20000>That player is not trusted in this claim.";
         public String trustInvited = "<color:#00E262>Sent trust invite to <player>.";
-        public String trustInviteReceived = "<color:#A0A0A0>Trust invite from <color:#00E262><owner> <color:#A0A0A0>· <click:run_command:'/claim trust accept'><hover:show_text:'<color:#00E262>Accept trust'><color:#00E262><u>[Accept]</u></hover></click> <click:run_command:'/claim trust deny'><hover:show_text:'<color:#E20000>Decline trust'><color:#E20000><u>[Decline]</u></hover></click>";
+        public String trustInviteReceived = "<color:#A0A0A0>Trust invite from <color:#00E262><owner> <color:#A0A0A0>· <click:run_command:'/land trust accept'><hover:show_text:'<color:#00E262>Accept trust'><color:#00E262><u>[Accept]</u></hover></click> <click:run_command:'/land trust deny'><hover:show_text:'<color:#E20000>Decline trust'><color:#E20000><u>[Decline]</u></hover></click> <color:#A0A0A0>(or type <color:#FFFFFF>/land trust accept<color:#A0A0A0>)";
         public String trustInviteAccepted = "<color:#00E262>Trust invitation accepted.";
         public String trustInviteDenied = "<color:#A0A0A0>Trust invitation declined.";
         public String trustInviteWasDenied = "<color:#E2B700><player> declined your trust invite.";

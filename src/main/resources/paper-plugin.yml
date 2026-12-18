@@ -64,6 +64,10 @@ dependencies:
       load: BEFORE
       required: false
       join-classpath: true
+    CombatPlugin:
+      load: BEFORE
+      required: false
+      join-classpath: true
     LandClaimPlugin-Economy:
       load: AFTER
       required: false
