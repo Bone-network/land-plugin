@@ -32,6 +32,12 @@ A: If `claiming.requireConnectedClaims` is enabled and a player breaks the block
 **Q: Does `/claim unstuck` work everywhere?**
 A: `/claim unstuck` only works when a player is trapped inside a claim (either their own or someone else's). It uses an asynchronous Breadth-First Search (BFS) algorithm to find the nearest safe wilderness block without teleporting them into walls or lava. It respects `general.cooldownUnstuck` to prevent abuse during combat.
 
+**Q: Are datapack blocks such as Crop & Kettle protected?**
+A: Yes, since `4.0.2`, and existing claims do not need to be re-claimed. See [Datapack Custom Blocks](/guide/integrations#datapack-custom-blocks) for the permission each action needs.
+
+**Q: Why does `claiming.blockCmd` not stop a trusted player or a datapack?**
+A: `blockCmd` applies to visitors and banned players only. Use `claiming.blockCmdEveryone` to include members and trusted players. Both lists match only commands a player types, never commands a datapack runs.
+
 ## Members, Trust, and Bans
 
 **Q: What is the difference between `/claim member kick`, `/claim trust remove`, and `/claim ban`?**

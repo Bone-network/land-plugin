@@ -43,6 +43,7 @@ Updating to `4.0.0` automatically creates `.bk` backups (`config.yml.bk`, `local
 - **Web map plugins.** Colored claim polygons on BlueMap, Dynmap, Squaremap, and Pl3xMap.
 - **Combat taggers.** DeluxeCombat, CombatLogX, PvPManager, and EternalCombat prevent safe-zone escapes during combat.
 - **WorldGuard.** 3D region intersection checks, chunk buffers, and the custom `allow-land-claims` state flag.
+- **Datapacks.** Crop & Kettle custom blocks, seeds, crops, and scythes follow claim permissions. See [Datapack Custom Blocks](/guide/integrations#datapack-custom-blocks).
 
 ---
 

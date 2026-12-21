@@ -17,7 +17,7 @@ cd LandClaimPlugin
 mvn clean package
 ```
 
-Output: `target/LandClaimPlugin-4.0.1.jar` (shaded JAR with all dependencies)
+Output: `target/LandClaimPlugin-4.0.2.jar` (shaded JAR with all dependencies)
 
 ## Project Structure
 
@@ -133,7 +133,7 @@ public class MyProtectionListener implements Listener {
 
         if (!PermissionResolver.hasPermission(profile, player.getUniqueId(), "SOME_FLAG")) {
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("no-permission"));
+            configManager.sendDenied(player, "access-denied"); // rate-limited
         }
     }
 }

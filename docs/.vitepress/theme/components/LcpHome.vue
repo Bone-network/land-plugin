@@ -42,6 +42,18 @@ const switchTabs = [
       '3. Individual trusted player overrides & ally flags',
       '4. Claim visitor settings or server-locked defaults'
     ]
+  },
+  {
+    id: 'packs',
+    title: 'Datapack blocks',
+    desc: 'Crop & Kettle blocks, seeds, crops, and scythes follow the same claim permissions as vanilla blocks.',
+    label: 'DatapackProtectionListener.java / flags',
+    lines: [
+      'BLOCK_PLACE: place custom blocks, plant seeds',
+      'BLOCK_BREAK: break custom blocks, harvest crops',
+      'USE_CONTAINERS: use basins, bowls, and baskets',
+      'Other packs: block entities tagged smithed.block'
+    ]
   }
 ]
 

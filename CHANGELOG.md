@@ -2,7 +2,9 @@
 
 All notable changes to LandClaimPlugin are documented in this file.
 
-## [Unreleased]
+## [4.0.2] - 2026-12-21
+
+Drop-in update for `4.0.1`: no database changes, and `claiming.blockCmdEveryone` is added to `config.yml` automatically. LandClaimPlugin-Economy stays at `4.0.1`.
 
 ### Added
 - **Crop & Kettle datapack support (`DatapackProtectionListener`):** claims now protect the pack's custom blocks, seeds, crops, and scythes. Breaking and using custom blocks also works for other datapacks that tag their block entities `smithed.block`.
