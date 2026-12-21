@@ -50,14 +50,14 @@ public class BlockProtectionListener implements Listener {
             }
 
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("access-denied"));
+            configManager.sendDenied(player, "access-denied");
             return false;
         }
 
         // No claim at this chunk — fall through to wilderness protection.
         if (WildernessProtection.isDenied(block.getWorld(), player, permission)) {
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("wilderness-protected"));
+            configManager.sendDenied(player, "wilderness-protected");
             return false;
         }
 
@@ -99,7 +99,7 @@ public class BlockProtectionListener implements Listener {
     public void onBucketEmpty(PlayerBucketEmptyEvent event) {
         Block block = event.getBlockClicked().getRelative(event.getBlockFace());
         if (!checkPermission(event.getPlayer(), block, event, "USE_BUCKETS")) {
-            event.getPlayer().sendMessage(configManager.getMessage("bucket-denied"));
+            configManager.sendDenied(event.getPlayer(), "bucket-denied");
         }
     }
 
@@ -107,7 +107,7 @@ public class BlockProtectionListener implements Listener {
     public void onBucketFill(PlayerBucketFillEvent event) {
         Block block = event.getBlockClicked();
         if (!checkPermission(event.getPlayer(), block, event, "USE_BUCKETS")) {
-            event.getPlayer().sendMessage(configManager.getMessage("bucket-denied"));
+            configManager.sendDenied(event.getPlayer(), "bucket-denied");
         }
     }
 

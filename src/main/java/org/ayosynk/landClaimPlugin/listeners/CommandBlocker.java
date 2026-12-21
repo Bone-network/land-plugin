@@ -35,7 +35,8 @@ public class CommandBlocker implements Listener {
         String command = (colonIdx != -1 ? label.substring(colonIdx + 1) : label).toLowerCase(java.util.Locale.ROOT);
 
         List<String> blockedCommands = plugin.getConfigManager().getBlockedCommands();
-        if (blockedCommands.isEmpty() || !blockedCommands.contains(command)) {
+        boolean everyone = plugin.getConfigManager().getBlockedCommandsEveryone().contains(command);
+        if (!everyone && !blockedCommands.contains(command)) {
             return;
         }
 
@@ -49,7 +50,8 @@ public class CommandBlocker implements Listener {
             return;
         }
 
-        if (!PermissionResolver.getPlayerStatus(profile, player.getUniqueId()).equals("visitor")) {
+        String status = PermissionResolver.getPlayerStatus(profile, player.getUniqueId());
+        if (everyone ? status.equals("owner") : !status.equals("visitor") && !status.equals("banned")) {
             return;
         }
 

@@ -44,6 +44,7 @@ public class ListenerManager {
         pm.registerEvents(new BlockProtectionListener(plugin, claimManager, configManager), plugin);
         pm.registerEvents(new EntityProtectionListener(plugin, claimManager, configManager), plugin);
         pm.registerEvents(new InteractProtectionListener(plugin, claimManager, configManager), plugin);
+        pm.registerEvents(new DatapackProtectionListener(claimManager, configManager), plugin);
         pm.registerEvents(new ExplosionProtectionListener(plugin, claimManager), plugin);
         pm.registerEvents(new PistonProtectionListener(plugin, claimManager), plugin);
         pm.registerEvents(new PvpProtectionListener(plugin, claimManager, configManager), plugin);
