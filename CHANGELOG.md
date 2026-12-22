@@ -2,6 +2,19 @@
 
 All notable changes to LandClaimPlugin are documented in this file.
 
+## [4.0.2] - 2026-12-21
+
+Drop-in update for `4.0.1`: no database changes, and `claiming.blockCmdEveryone` is added to `config.yml` automatically. LandClaimPlugin-Economy stays at `4.0.1`.
+
+### Added
+- **Crop & Kettle datapack support (`DatapackProtectionListener`):** claims now protect the pack's custom blocks, seeds, crops, and scythes. Breaking and using custom blocks also works for other datapacks that tag their block entities `smithed.block`.
+- **`claiming.blockCmdEveryone`:** commands blocked inside a claim for everyone except its owner, including members and trusted players. Empty by default.
+
+### Fixed
+- **Datapack block duplication:** placing a datapack block in a claim without Block Place permission returned the item while the datapack kept or dropped its own copy. Placement is now refused in `BlockCanBuildEvent`, before the datapack's advancement trigger runs.
+- **Chat spam:** "permission denied" messages are limited to one every 2 seconds, and to one every 30 seconds for item pickups, which used to send one per item per tick.
+- **`blockCmd` and banned players:** players banned from a claim are now covered by `blockCmd` like visitors.
+
 ## [4.0.1] - 2026-12-18
 
 Drop-in update for `4.0.0`: no config or database changes. Update LandClaimPlugin-Economy to `4.0.1` at the same time.

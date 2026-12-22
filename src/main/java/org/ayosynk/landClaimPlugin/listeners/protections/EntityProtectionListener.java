@@ -66,7 +66,7 @@ public class EntityProtectionListener implements Listener {
             }
 
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("access-denied"));
+            configManager.sendDenied(player, "access-denied");
             return false;
         }
 
@@ -74,7 +74,7 @@ public class EntityProtectionListener implements Listener {
         World world = Bukkit.getWorld(pos.world());
         if (WildernessProtection.isDenied(world, player, permission)) {
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("wilderness-protected"));
+            configManager.sendDenied(player, "wilderness-protected");
             return false;
         }
 
@@ -198,7 +198,7 @@ public class EntityProtectionListener implements Listener {
                 } else if (WildernessProtection.isDenied(Bukkit.getWorld(pos.world()), player, "BREED_ANIMALS")
                         && WildernessProtection.isDenied(Bukkit.getWorld(pos.world()), player, "FEED_ANIMALS")) {
                     event.setCancelled(true);
-                    player.sendMessage(configManager.getMessage("wilderness-protected"));
+                    configManager.sendDenied(player, "wilderness-protected");
                 }
             }
         }

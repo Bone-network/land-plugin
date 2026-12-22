@@ -1,6 +1,6 @@
 # Integrations (DeluxeMenus & Citizens 2)
 
-LandClaimPlugin integrates with **LandClaimPlugin-Economy 4.0.1**, **DeluxeMenus**, **Citizens 2**, **PlaceholderAPI**, and **Vault**. See the [Economy Addon Guide](/guide/economy) for built-in claim costs, upkeep tax, marketplace, and auction setup, or use the sections below for custom NPC/menu shops and combat hooks.
+LandClaimPlugin integrates with **LandClaimPlugin-Economy 4.0.1**, **DeluxeMenus**, **Citizens 2**, **PlaceholderAPI**, **Vault**, and datapacks such as **Crop & Kettle** ([details](#datapack-custom-blocks)). See the [Economy Addon Guide](/guide/economy) for built-in claim costs, upkeep tax, marketplace, and auction setup, or use the sections below for custom NPC/menu shops and combat hooks.
 
 ---
 
@@ -193,3 +193,17 @@ With `combatTag.combatTagBypass: true` (enabled by default in `config.yml`), Lan
 1. When player A and player B fight, their combat plugin tags them.
 2. If either player runs into a claim (even their own claim, or a claim with PvP disabled), opponents can still deal damage to them until their combat tag expires.
 3. Once the combat tag naturally wears off, normal claim protection resumes immediately.
+
+## 5. Datapack Custom Blocks {#datapack-custom-blocks}
+
+Claims protect custom blocks from **Crop & Kettle** and from other datapacks that tag their block entities `smithed.block`. There is nothing to configure, and existing claims do not need to be re-claimed.
+
+| Action | Permission needed |
+|---|---|
+| Place a custom block | Block Place |
+| Break a custom block | Block Break |
+| Use a custom block (basin, basket, bowl) | Use Containers |
+| Plant Crop & Kettle seeds | Block Place |
+| Harvest Crop & Kettle crops by hand or scythe | Block Break |
+
+Adding `setblock`, `summon`, or `execute` to `claiming.blockCmd` has no effect on datapacks, because that list only matches commands players type.

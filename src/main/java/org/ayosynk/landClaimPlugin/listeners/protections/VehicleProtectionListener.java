@@ -52,7 +52,7 @@ public class VehicleProtectionListener implements Listener {
             }
 
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("access-denied"));
+            configManager.sendDenied(player, "access-denied");
             return false;
         }
 
@@ -60,7 +60,7 @@ public class VehicleProtectionListener implements Listener {
         World world = Bukkit.getWorld(pos.world());
         if (WildernessProtection.isDenied(world, player, permission)) {
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("wilderness-protected"));
+            configManager.sendDenied(player, "wilderness-protected");
             return false;
         }
 

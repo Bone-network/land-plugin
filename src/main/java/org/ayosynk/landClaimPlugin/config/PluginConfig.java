@@ -112,6 +112,12 @@ public class PluginConfig extends OkaeriConfig {
 
         @Comment("Commands blocked when non-members execute them inside another player's claim.")
         public List<String> blockCmd = List.of("setwarp", "warp", "sethome");
+
+        @Comment({
+            "Commands blocked inside a claim for everyone except its owner, including members and trusted players.",
+            "Both lists only match commands a player types, not commands run by datapacks or command blocks."
+        })
+        public List<String> blockCmdEveryone = List.of();
     }
 
     public static class LimitsConfig extends OkaeriConfig {

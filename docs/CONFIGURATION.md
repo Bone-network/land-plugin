@@ -29,10 +29,15 @@ Messages support both angle brackets `<owner>` and curly braces `{owner}` interc
 | `claiming.multiProfilesEnabled` | Boolean | `false` | Enable multi-profile support via `/claim profiles` |
 | `claiming.maxProfilesPerPlayer` | Integer | `2` | Maximum profiles a single player can own |
 | `claiming.blockWorld` | List | `[world_nether, world_the_end]` | Worlds where claiming is disabled |
-| `claiming.blockCmd` | List | `[setwarp, warp, sethome]` | Commands blocked inside another player's claim |
+| `claiming.blockCmd` | List | `[setwarp, warp, sethome]` | Commands visitors cannot type inside another player's claim. Members and trusted players can still use them |
+| `claiming.blockCmdEveryone` | List | `[]` | Commands nobody except the claim owner can type inside a claim, including members and trusted players |
 
 ::: warning
 Disabling `claiming.multiProfilesEnabled` after players have already created multiple profiles hides all secondary profiles from their owners. Treat this setting as permanent once enabled.
+:::
+
+::: tip
+Both command lists only match commands a player types. Commands run by datapacks (`setblock`, `summon`, `execute`) never reach them; see [Datapack custom blocks](/guide/integrations#datapack-custom-blocks) for how those are protected.
 :::
 
 ::: tip

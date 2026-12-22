@@ -1,5 +1,7 @@
 package org.ayosynk.landClaimPlugin.managers;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 import eu.okaeri.configs.OkaeriConfig;
 import eu.okaeri.configs.yaml.bukkit.YamlBukkitConfigurer;
 import eu.okaeri.configs.yaml.bukkit.serdes.SerdesBukkit;
@@ -10,6 +12,7 @@ import org.ayosynk.landClaimPlugin.LandClaimPlugin;
 import org.ayosynk.landClaimPlugin.config.MessagesConfig;
 import org.ayosynk.landClaimPlugin.config.PluginConfig;
 import org.ayosynk.landClaimPlugin.config.menus.*;
+import org.bukkit.entity.Player;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.Yaml;
 
@@ -19,6 +22,7 @@ import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
@@ -56,11 +60,13 @@ public class ConfigManager {
     private ProfileSelectorConfig profileSelectorConfig;
 
     private List<String> blockedCommands = List.of();
+    private List<String> blockedCommandsEveryone = List.of();
     private List<String> blockedWorlds = List.of();
     private final Set<String> bannedClaimNames = ConcurrentHashMap.newKeySet();
     private final Set<String> defaultVisitorFlags = ConcurrentHashMap.newKeySet();
     private final Set<String> raidOpenFlags = ConcurrentHashMap.newKeySet();
     private volatile boolean raidEnabled = false;
+    private final Cache<String, Long> lastDenied = Caffeine.newBuilder().expireAfterWrite(Duration.ofMinutes(1)).build();
     private final Map<String, Supplier<String>> messageIndex = new HashMap<>();
 
     public ConfigManager(LandClaimPlugin plugin) {
@@ -134,6 +140,7 @@ public class ConfigManager {
         this.onlinePlayerSelectorConfig = loadConfig(OnlinePlayerSelectorConfig.class, "menus/OnlinePlayerSelector.yml");
 
         blockedCommands = pluginConfig.claiming.blockCmd.stream().map(String::toLowerCase).toList();
+        blockedCommandsEveryone = pluginConfig.claiming.blockCmdEveryone.stream().map(String::toLowerCase).toList();
         blockedWorlds = pluginConfig.claiming.blockWorld.stream().map(String::toLowerCase).toList();
         loadBannedWords();
         loadDefaultVisitorFlags();
@@ -198,6 +205,7 @@ public class ConfigManager {
         profileSelectorConfig.load();
 
         blockedCommands = pluginConfig.claiming.blockCmd.stream().map(String::toLowerCase).toList();
+        blockedCommandsEveryone = pluginConfig.claiming.blockCmdEveryone.stream().map(String::toLowerCase).toList();
         blockedWorlds = pluginConfig.claiming.blockWorld.stream().map(String::toLowerCase).toList();
         loadBannedWords();
         loadDefaultVisitorFlags();
@@ -235,6 +243,7 @@ public class ConfigManager {
     public boolean allowDiagonalConnections() { return pluginConfig.claiming.allowDiagonalConnections; }
     public boolean isWorldBlocked(String worldName) { return blockedWorlds.contains(worldName.toLowerCase()); }
     public List<String> getBlockedCommands() { return blockedCommands; }
+    public List<String> getBlockedCommandsEveryone() { return blockedCommandsEveryone; }
     public List<String> getBlockedWorlds() { return blockedWorlds; }
     public boolean isMultiProfilesEnabled() { return pluginConfig.claiming.multiProfilesEnabled; }
     public int getMaxProfilesPerPlayer() { return pluginConfig.claiming.maxProfilesPerPlayer; }
@@ -394,6 +403,20 @@ public class ConfigManager {
     }
 
     /** Prefixed MiniMessage Component preserving click, hover, and 24-bit hex tags. */
+    /** Tells a player an action was refused, at most once every 2 seconds per message. */
+    public void sendDenied(Player player, String key) {
+        sendDenied(player, key, 2_000L);
+    }
+
+    public void sendDenied(Player player, String key, long cooldownMs) {
+        long now = System.currentTimeMillis();
+        String id = player.getUniqueId() + key + cooldownMs;
+        Long last = lastDenied.getIfPresent(id);
+        if (last != null && now - last < cooldownMs) return;
+        lastDenied.put(id, now);
+        player.sendMessage(getMessage(key));
+    }
+
     public Component getMessage(String key, String... replacements) {
         String template = applyPlaceholders(getRawMessageString(key), replacements);
         String prefix = messagesConfig.prefix != null ? messagesConfig.prefix : "";

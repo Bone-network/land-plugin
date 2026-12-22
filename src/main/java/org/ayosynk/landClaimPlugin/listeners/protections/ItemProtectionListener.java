@@ -34,6 +34,9 @@ public class ItemProtectionListener implements Listener {
         if (player.hasPermission("landclaim.admin"))
             return true;
 
+        // Pickups are retried every tick for every item in range, so they need a much longer cooldown.
+        long cooldownMs = permission.equals("PICKUP_ITEMS") ? 30_000L : 2_000L;
+
         ClaimProfile profile = claimManager.getProfileAt(pos);
         if (profile != null) {
             if (PermissionResolver.hasPermission(profile, player.getUniqueId(), permission)) {
@@ -41,7 +44,7 @@ public class ItemProtectionListener implements Listener {
             }
 
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("access-denied"));
+            configManager.sendDenied(player, "access-denied", cooldownMs);
             return false;
         }
 
@@ -49,7 +52,7 @@ public class ItemProtectionListener implements Listener {
         World world = Bukkit.getWorld(pos.world());
         if (WildernessProtection.isDenied(world, player, permission)) {
             event.setCancelled(true);
-            player.sendMessage(configManager.getMessage("wilderness-protected"));
+            configManager.sendDenied(player, "wilderness-protected", cooldownMs);
             return false;
         }
 
